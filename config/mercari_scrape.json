@@ -1,0 +1,9 @@
+{
+  "search_words": 8,
+  "page_size": 30,
+  "max_pages": 1,
+  "min_price": 100,
+  "max_price": 500000,
+  "outlier_iqr_multiplier": 1.5,
+  "outlier_min_samples": 4
+}

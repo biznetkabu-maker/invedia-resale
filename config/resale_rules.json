@@ -1,0 +1,158 @@
+{
+  "classification": {
+    "high_brand": [
+      "PRADA", "CELINE", "LOEWE", "FENDI", "GUCCI",
+      "CHANEL", "HERMES", "BALENCIAGA", "SAINT LAURENT", "BOTTEGA VENETA"
+    ],
+    "middle_brand": [
+      "COACH", "MICHAEL KORS", "KATE SPADE", "M KORS", "FOSSIL",
+      "LONGCHAMP", "FURLA", "MARC JACOBS", "PAUL SMITH"
+    ],
+    "accessory_925": [
+      "TIFFANY", "VIVIENNE WESTWOOD", "DIOR", "CHROME HEARTS",
+      "AGATE", "PANDORA", "SWAROVSKI", "925", "SV925"
+    ],
+    "vintage_keywords": [
+      "90s", "90's", "1990", "00s", "2000s", "vintage", "ヴィンテージ",
+      "古着", "レトロ", "archive", "アーカイブ"
+    ],
+    "fast_turnover_categories": [
+      "バッグ", "財布", "ポーチ", "アクセサリー", "ネックレス",
+      "リング", "ピアス", "ブレスレット", "サングラス"
+    ]
+  },
+  "channel_rules": {
+    "ebay": {
+      "label": "eBay（高単価・海外プレミア）",
+      "categories": ["high_brand", "vintage", "accessory_925"],
+      "conditions": ["A", "A-"],
+      "price_multiplier_min": 1.5,
+      "price_multiplier_max": 2.5,
+      "days_before_move": 30,
+      "move_to": "mercari"
+    },
+    "mercari": {
+      "label": "メルカリ（国内回転・キャッシュフロー）",
+      "categories": ["middle_brand"],
+      "conditions": ["B", "C"],
+      "also_categories": ["high_brand", "vintage", "accessory_925"],
+      "also_conditions": ["B", "C"],
+      "days_before_move": 30,
+      "move_to": "rakuma"
+    },
+    "rakuma": {
+      "label": "ラクマ（利益率UP・ミラー）",
+      "mirror_from": "mercari",
+      "price_premium_min_pct": 5,
+      "price_premium_max_pct": 10,
+      "days_before_action": 60,
+      "actions": ["discount", "bundle", "final_markdown"]
+    }
+  },
+  "economics": {
+    "min_profit_jpy": 1500,
+    "min_margin_pct": 12.0,
+    "review_margin_pct": 8.0,
+    "max_buy_ratio": 0.65,
+    "packaging_jpy": 100,
+    "loss_stop_move_count": 3,
+    "condition_market_factors": {
+      "A": 1.0,
+      "A-": 0.92,
+      "B": 0.82,
+      "C": 0.68
+    },
+    "channel_costs": {
+      "ebay": {
+        "fee_rate": 0.15,
+        "shipping_jpy": 2800,
+        "payment_fee_rate": 0.0
+      },
+      "mercari": {
+        "fee_rate": 0.10,
+        "shipping_jpy": 750,
+        "payment_fee_rate": 0.0
+      },
+      "rakuma": {
+        "fee_rate": 0.06,
+        "shipping_jpy": 750,
+        "payment_fee_rate": 0.0
+      }
+    },
+    "weight_shipping_extra_per_500g": 150
+  },
+  "pricing": {
+    "psychological_prices": [
+      999, 1499, 1999, 2499, 2999, 3499, 3999, 4499,
+      4999, 5999, 6999, 7999, 8999, 9999, 12999, 14999, 19999
+    ],
+    "ebay_multipliers": {
+      "A": 2.5,
+      "A-": 2.0,
+      "B": 1.5,
+      "default": 1.5
+    },
+    "mercari_discount_pct": 0.03,
+    "rakuma_premium_pct": 0.08,
+    "circulation_discount_pct": 0.10,
+    "final_markdown_pct": 0.20,
+    "usd_rate": 0.0067
+  },
+  "templates": {
+    "ebay_title_suffix": " | Authentic from Japan",
+    "ebay_description_footer": "Shipped from Japan. Authentic item. Please check photos for condition details.",
+    "mercari_description_footer": "即購入OK\n匿名配送\n状態は写真をご確認ください",
+    "rakuma_description_footer": "即購入OK\n匿名配送\nラクマ限定価格"
+  },
+  "procurement": {
+    "grade_a_min_score": 70,
+    "grade_b_min_score": 45,
+    "min_spread_pct": 0.25,
+    "ideal_spread_pct": 0.50,
+    "product_type_keywords": {
+      "brand_bag": ["バッグ", "bag", "ハンドバッグ", "ショルダーバッグ", "トート"],
+      "brand_wallet": ["財布", "wallet", "長財布", "折り財布", "カードケース"],
+      "brand_accessory": ["ネックレス", "リング", "ピアス", "ブレス", "アクセ", "925", "sv925"],
+      "game": ["ゲーム", "ソフト", "ps4", "ps5", "switch", "3ds", "ds"],
+      "camera": ["カメラ", "camera", "レンズ", "lens", "一眼", "デジカメ"]
+    },
+    "product_type_scores": {
+      "brand_bag": 10,
+      "brand_wallet": 9,
+      "brand_accessory": 9,
+      "game": 6,
+      "camera": 6,
+      "other": 3
+    },
+    "brand_demand_tiers": {
+      "high": {
+        "score": 16,
+        "brands": ["PRADA", "GUCCI", "CELINE", "LOEWE", "HERMES", "CHANEL", "TIFFANY"]
+      },
+      "mid": {
+        "score": 12,
+        "brands": ["COACH", "KATE SPADE", "MICHAEL KORS", "FURLA", "LONGCHAMP"]
+      }
+    },
+    "classification_demand_score": {
+      "high_brand": 14,
+      "vintage": 12,
+      "accessory_925": 13,
+      "middle_brand": 10,
+      "unknown": 4
+    },
+    "liquidity": {
+      "min_samples_good": 5,
+      "good_score": 10,
+      "fair_score": 6,
+      "thin_score": 3,
+      "unknown_score": 3,
+      "max_spread_pct": 0.5
+    },
+    "buy_checklist": {
+      "A": ["写真で状態確認", "真贋問題なし", "付属品確認"],
+      "B": ["同様売約の再確認", "傷/汚れ詳細", "人気色か確認"],
+      "C": ["仕入れ見送り"]
+    }
+  }
+}

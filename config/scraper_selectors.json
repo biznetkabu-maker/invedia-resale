@@ -1,0 +1,33 @@
+{
+  "defaults": {
+    "search_words": 5,
+    "price_min": 50,
+    "price_max": 500000,
+    "default_weight_g": 200,
+    "jan_regex": "4[59]\\d{11}"
+  },
+  "sources": [
+    {
+      "name": "Yahoo",
+      "enabled": true,
+      "url_template": "https://shopping.yahoo.co.jp/search?p={query}",
+      "price_selectors": [
+        "[class*='price']",
+        "span[class*='Price']",
+        ".Product__priceValue"
+      ],
+      "weight_regex": "(\\d{2,4})\\s?(g|ml|グラム|ミリリットル|kg)"
+    },
+    {
+      "name": "Rakuten",
+      "enabled": true,
+      "url_template": "https://search.rakuten.co.jp/search/mall/{query}/",
+      "price_selectors": [
+        ".price--36S_8",
+        "[class*='price']",
+        "span.price--3zUvH"
+      ],
+      "weight_regex": "(\\d{2,4})\\s?(g|ml|グラム|ミリリットル|kg)"
+    }
+  ]
+}
